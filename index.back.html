@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKC.World | Conscious Entrepreneurship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dd654d;
+            --dark: #363636;
+            --gray: #555657;
+            --light-gray: #d8d6d1;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 48px;
+            border-bottom: 1px solid rgba(221, 101, 77, 0.08);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 48px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 48px 60px;
+            background: linear-gradient(to bottom, var(--white) 0%, #fafaf8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 62px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text .tagline {
+            font-family: 'Crimson Text', serif;
+            font-size: 28px;
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 480px;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .cta {
+            display: inline-flex;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 32px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: all 0.2s;
+            border: 1px solid var(--primary);
+        }
+
+        .cta:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .blob-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section with less text */
+        .section {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        .section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* About - Minimal */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .about-item {
+            padding: 36px 0;
+        }
+
+        .about-item h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .about-item p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .about-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .about-list li {
+            font-size: 15px;
+            color: var(--gray);
+            padding: 10px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .about-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 13px;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* The Work - Cards */
+        .work {
+            background: #fafaf8;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .work-card {
+            background: var(--white);
+            padding: 40px 32px;
+            border-radius: 6px;
+            border: 1px solid #e8e6e0;
+            transition: all 0.3s;
+        }
+
+        .work-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 32px rgba(221, 101, 77, 0.1);
+        }
+
+        .work-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .work-card p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Who Its For */
+        .personas {
+            background: var(--white);
+        }
+
+        .personas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+        }
+
+        .persona {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 36px;
+        }
+
+        .persona h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .persona p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Positioning - Dark */
+        .positioning {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .positioning .section-h2 {
+            color: var(--white);
+        }
+
+        .positioning-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .positioning-col h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 28px;
+            color: var(--primary);
+        }
+
+        .positioning-col ul {
+            list-style: none;
+        }
+
+        .positioning-col li {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            padding: 12px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .positioning-col li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 120px 48px;
+        }
+
+        .cta-final h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.8px;
+        }
+
+        .cta-final p {
+            font-size: 16px;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        .cta-white {
+            display: inline-flex;
+            background: var(--white);
+            color: var(--primary);
+            padding: 12px 32px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: all 0.2s;
+            border: 1px solid var(--white);
+        }
+
+        .cta-white:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: #2a2a2a;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 40px 48px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            nav ul {
+                gap: 24px;
+            }
+
+            .hero-wrapper {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding: 100px 24px 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .section {
+                padding: 64px 24px;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .personas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .positioning-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .cta-final {
+                padding: 80px 24px;
+            }
+
+            .cta-final h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">SKC.World</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">The Work</a></li>
+            <li><a href="#who">For Whom</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-wrapper">
+            <div class="hero-text">
+                <h1>Conscious Entrepreneurship Program</h1>
+                <p class="tagline">live your purpose</p>
+                <p>Structured, cohort-based leadership work for high-functioning decision-makers at inflection points.</p>
+                <a href="#contact" class="cta">Get Started</a>
+            </div>
+            <div class="hero-visual" id="visual"></div>
+        </div>
+    </section>
+
+    <section class="section about" id="about">
+        <div class="section-header">
+            <h2>What CEP Is</h2>
+        </div>
+
+        <div class="about-grid">
+            <div>
+                <div class="about-item">
+                    <h3>Leadership Examination Work</h3>
+                    <p>CEP interrupts automatic leadership patterns and creates structured space to examine judgment, authority, and direction.</p>
+                </div>
+
+                <div class="about-item">
+                    <h3>What It's Not</h3>
+                    <ul class="about-list">
+                        <li>Coaching</li>
+                        <li>Therapy</li>
+                        <li>Strategy Consulting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <div class="about-item">
+                    <h3>When You Need It</h3>
+                    <ul class="about-list">
+                        <li>Leadership feels mechanical or routine</li>
+                        <li>Growth outpaced internal coherence</li>
+                        <li>Decisions run on momentum</li>
+                        <li>Authority or role clarity is shifting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section work" id="work">
+        <div class="section-header">
+            <h2>The Work</h2>
+            <p class="section-desc">Serious, facilitated examination for leaders at critical junctures.</p>
+        </div>
+
+        <div class="work-grid">
+            <div class="work-card">
+                <h3>Structured Cohort</h3>
+                <p>Facilitated space with other high-functioning leaders examining judgment and direction in real time.</p>
+            </div>
+            <div class="work-card">
+                <h3>Interrupt Patterns</h3>
+                <p>Break automatic decision-making before reactive patterns harden into organizational structure.</p>
+            </div>
+            <div class="work-card">
+                <h3>Senior Facilitation</h3>
+                <p>Depth of engagement with facilitators who understand scaling complexity and organizational dynamics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section personas" id="who">
+        <div class="section-header">
+            <h2>For Whom</h2>
+            <p class="section-desc">High-functioning leaders not looking for advice, but for structured examination.</p>
+        </div>
+
+        <div class="personas-grid">
+            <div class="persona">
+                <h3>CXOs in Transition</h3>
+                <p>Senior executives navigating role shifts and increased complexity.</p>
+            </div>
+            <div class="persona">
+                <h3>Founders Scaling</h3>
+                <p>Rapid growth outpacing internal coherence and deliberate leadership.</p>
+            </div>
+            <div class="persona">
+                <h3>Second-Generation Leaders</h3>
+                <p>New roles in established organizations with inherited systems.</p>
+            </div>
+            <div class="persona">
+                <h3>Senior Women Leaders</h3>
+                <p>Authority inflection points requiring examination and clarity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section positioning" id="positioning">
+        <h2>How We Position CEP</h2>
+
+        <div class="positioning-grid">
+            <div class="positioning-col">
+                <h3>Avoid</h3>
+                <ul>
+                    <li>Burnout recovery</li>
+                    <li>Clarity coaching</li>
+                    <li>Empowerment</li>
+                    <li>Inspirational framing</li>
+                    <li>Personal development</li>
+                </ul>
+            </div>
+            <div class="positioning-col">
+                <h3>Instead</h3>
+                <ul>
+                    <li>Serious leadership work for decision-makers</li>
+                    <li>Name the lived state: auto-pilot, overload, shifting authority</li>
+                    <li>Avoid motivational framing</li>
+                    <li>Preserve agency</li>
+                    <li>Reflect depth and discretion</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final" id="contact">
+        <h2>Ready to Examine Your Leadership?</h2>
+        <p>Join high-functioning leaders at critical inflection points. Structured work with depth and discretion.</p>
+        <a href="mailto:hello@skcworld.com" class="cta-white">Get In Touch</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SKC.World | Conscious Entrepreneurship Program</p>
+    </footer>
+
+    <script>
+        // Create floating dots animation
+        const visual = document.getElementById('visual');
+        const dotCount = 150;
+        
+        for (let i = 0; i < dotCount; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'blob-dot';
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.top = Math.random() * 100 + '%';
+            dot.style.animationDelay = Math.random() * 2 + 's';
+            visual.appendChild(dot);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const href = a.getAttribute('href');
+                const target = document.querySelector(href);
+                if (target && href !== '#') {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
